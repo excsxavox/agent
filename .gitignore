@@ -1,0 +1,19 @@
+# OpenSpec / SDD: lo generan los agentes en el repo clonado del producto, no en este orquestador.
+/openspec/
+
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+coverage/
+.DS_Store
+*.log
+*.tsbuildinfo
+
+# Cursor/local agent assets that are not part of the shipped app.
+.agents/
+skills-lock.json

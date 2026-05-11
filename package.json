@@ -1,0 +1,21 @@
+{
+  "name": "cloud-agent-workspace",
+  "private": true,
+  "workspaces": ["cloud-agent-ui", "cloud-agent-api"],
+  "scripts": {
+    "dev": "npm run dev:cloud-agent",
+    "dev:agent-ui": "npm run dev -w cloud-agent-ui",
+    "dev:agent-api": "npm run dev -w cloud-agent-api",
+    "dev:cloud-agent": "concurrently -n api,ui -c magenta,cyan \"npm run dev -w cloud-agent-api\" \"npm run dev -w cloud-agent-ui\"",
+    "ports:free": "kill-port 5174 4001",
+    "restart": "npm run ports:free && npm run build && npm run dev",
+    "restart:dev": "npm run ports:free && npm run dev",
+    "build": "npm run build -w cloud-agent-ui && npm run build -w cloud-agent-api",
+    "test": "npm run test -w cloud-agent-api",
+    "skills:vercel-react": "npx --yes skills add https://github.com/vercel-labs/agent-skills --skill vercel-react-best-practices -y"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "kill-port": "^2.0.1"
+  }
+}
